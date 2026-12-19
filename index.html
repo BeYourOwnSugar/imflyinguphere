@@ -1,1 +1,262 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Flying Up Here | Luxury Inflight & Ground Concierge</title>
+  <meta name="description" content="Private jet hospitality, tailored dining, pilates, and aesthetic wellness by Gabriele. From ground to sky and back.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --gold: #c9a961;
+      --gold-light: #e8d5a3;
+      --cream: #f7f4ef;
+      --white: #ffffff;
+      --gray: #666;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 0.5px; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-light); }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,10,10,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,169,97,0.2);
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--gold); letter-spacing: 1px; }
+    nav a { margin-left: 2rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--cream); }
+    nav a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
+                  url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=2000') center/cover;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 6rem 2rem 4rem;
+    }
+    .hero-content { max-width: 800px; }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); color: var(--gold); margin-bottom: 1rem; line-height: 1.1; }
+    .hero p { font-size: 1.25rem; margin-bottom: 2rem; font-weight: 300; }
+    .btn {
+      display: inline-block; background: var(--gold); color: var(--black);
+      padding: 0.9rem 2.2rem; border-radius: 50px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+    .btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-title { text-align: center; font-size: 2.8rem; color: var(--gold); margin-bottom: 3rem; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about img { width: 100%; border-radius: 8px; }
+    .about p { margin-bottom: 1rem; color: #ddd; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+    .card {
+      background: #111; border: 1px solid rgba(201,169,97,0.15);
+      padding: 2rem; border-radius: 12px; transition: transform 0.3s, border-color 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .card h3 { color: var(--gold); font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    /* Pricing */
+    .pricing { background: #0f0f0f; }
+    .price-list { max-width: 600px; margin: 0 auto; }
+    .price-item { display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid rgba(201,169,97,0.15); }
+    .price-item span:last-child { color: var(--gold); font-weight: 500; }
+
+    /* Contact */
+    .contact-form { max-width: 500px; margin: 0 auto; }
+    input, textarea {
+      width: 100%; padding: 1rem; margin-bottom: 1rem; background: #111;
+      border: 1px solid rgba(201,169,97,0.3); color: white; border-radius: 6px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    button[type="submit"] { width: 100%; }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 3rem 2rem; border-top: 1px solid rgba(201,169,97,0.2);
+      color: var(--gray); font-size: 0.9rem;
+    }
+    .socials a { margin: 0 1rem; }
+
+    /* Resume gate */
+    #resume-gate {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+      display: none; align-items: center; justify-content: center; z-index: 200;
+    }
+    #resume-gate.active { display: flex; }
+    .gate-box { background: #111; padding: 2.5rem; border-radius: 12px; text-align: center; max-width: 360px; border: 1px solid var(--gold); }
+    .gate-box input { margin-bottom: 1rem; }
+    .error { color: #ff6b6b; font-size: 0.85rem; margin-top: 0.5rem; display: none; }
+
+    @media (max-width: 768px) {
+      .about { grid-template-columns: 1fr; }
+      nav { display: none; } /* simple; could add hamburger later */
+      header { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">I’m Flying Up Here</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#rates">Rates</a>
+      <a href="#contact">Contact</a>
+      <a href="#" onclick="openResume(); return false;">Resume</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>I’m Flying Up Here</h1>
+      <p>Discover an experience with every detail quietly tailored to you, from ground to sky, and back.</p>
+      <a href="#contact" class="btn">Craft Your Itinerary</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Gabriele</h2>
+    <div class="about">
+      <div>
+        <p>With over 15 years of experience in luxury hospitality and gastronomic design (sushi fusion), Gabriele combines sensual and aesthetic wellness into a concierge offering that’s as intuitive as it is discreet.</p>
+        <p>Her approach is thoughtful, elegant, and grounded in real service—the kind that anticipates needs before they’re spoken. From in-flight rituals to layover conciergeship, every touchpoint is curated to reflect your rhythm and preferences.</p>
+        <p>Whether it’s a serene Pilates session, a soothing facial treatment, or helping you navigate a new city with seamless grace, Gabriele provides more than service—she offers presence. Thoroughness isn’t an afterthought. It’s the baseline, ground to sky and back.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800" alt="Private jet interior">
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title">Services</h2>
+    <div class="services-grid">
+      <div class="card">
+        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/aOcFpGmRVk40DN7TSE6R/media/688256c0bfd987171e4c6fd3.jpeg" alt="Dining experience">
+        <h3>Dining Experiences</h3>
+        <p>Cuisine reminiscent of your favorite destination restaurants—even at 40,000 feet. Crafted by a trained sushi/fusion chef. Thoughtful allergies and preferences always considered.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/aOcFpGmRVk40DN7TSE6R/media/688256533303847f14a54385.jpeg" alt="In-flight pilates">
+        <h3>Activity Customization</h3>
+        <p>Private pilates or decompressing movement sessions—gently guided and tailored. Promote circulation and harmony, in-flight or at destination.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/aOcFpGmRVk40DN7TSE6R/media/68823f6a0e62fe8648ecf7e7.jpeg" alt="Beauty and aesthetic treatment">
+        <h3>Beauty Revitalizing</h3>
+        <p>Hydrating anti-aging facials and bespoke lash enhancement with clinical discretion. Land refreshed and photo-ready.</p>
+      </div>
+      <div class="card">
+        <h3>Elite Concierge</h3>
+        <p>Privacy, personal care, and artful detail. Services may be combined or further personalized upon consultation. Custom itineraries available.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rates" class="pricing">
+    <h2 class="section-title">Select Rates</h2>
+    <div class="price-list">
+      <div class="price-item"><span>Cabin Concierge day rate</span><span>795+</span></div>
+      <div class="price-item"><span>Pilates (en location)</span><span>65+</span></div>
+      <div class="price-item"><span>Pilates (inflight)</span><span>100+</span></div>
+      <div class="price-item"><span>Aesthetics (en location)</span><span>85+</span></div>
+      <div class="price-item"><span>Aesthetics (inflight)</span><span>160+</span></div>
+    </div>
+    <p style="text-align:center; margin-top:1.5rem; color:#aaa; font-size:0.9rem;">+ applicable fees. TBD in advance. Custom packages on request.</p>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Let’s Connect</h2>
+    <form class="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="dates" placeholder="Travel Dates / Destination">
+      <textarea name="message" rows="5" placeholder="How can I tailor your experience?" required></textarea>
+      <button type="submit" class="btn">Send Inquiry</button>
+    </form>
+    <p style="text-align:center; margin-top:1rem; font-size:0.85rem; color:#888;">Or email directly at hello@imflyinguphere.com</p>
+  </section>
+
+  <footer>
+    <div class="socials">
+      <a href="https://instagram.com/imflyinguphere" target="_blank">Instagram</a>
+      <a href="https://facebook.com/imflyinguphere" target="_blank">Facebook</a>
+      <a href="https://www.linkedin.com/in/imflyinguphere" target="_blank">LinkedIn</a>
+    </div>
+    <p style="margin-top:1rem;">© 2026 I'm Flying Up Here · imflyinguphere.com</p>
+  </footer>
+
+  <!-- Password-protected Resume -->
+  <div id="resume-gate">
+    <div class="gate-box">
+      <h3 style="color:var(--gold); margin-bottom:1rem;">Private Resume</h3>
+      <p style="font-size:0.9rem; margin-bottom:1.2rem; color:#ccc;">Enter the password to view Gabriele’s live resume.</p>
+      <input type="password" id="pw" placeholder="Password">
+      <button class="btn" onclick="checkPassword()">Unlock</button>
+      <p class="error" id="err">Incorrect password</p>
+    </div>
+  </div>
+
+  <script>
+    function openResume() {
+      document.getElementById('resume-gate').classList.add('active');
+    }
+    function checkPassword() {
+      const pw = document.getElementById('pw').value;
+      // Change this password as needed
+      if (pw === 'flywithgab') {
+        document.getElementById('resume-gate').innerHTML = `
+          <div style="background:#111; padding:3rem; max-width:700px; border-radius:12px; max-height:80vh; overflow:auto;">
+            <h2 style="color:var(--gold); text-align:center; margin-bottom:1.5rem;">Gabriele — Live Resume</h2>
+            <p><strong>Luxury Hospitality & Concierge Specialist</strong><br>15+ years • Private aviation • Culinary design • Aesthetic wellness</p>
+            <h3 style="color:var(--gold); margin:1.5rem 0 0.5rem;">Core Experience</h3>
+            <ul style="margin-left:1.2rem; color:#ddd;">
+              <li>Inflight & ground concierge for private jet clients</li>
+              <li>Sushi/fusion culinary design and plated experiences at altitude</li>
+              <li>Private pilates & movement sessions tailored for travel</li>
+              <li>Discreet aesthetic and beauty treatments (facials, lashes)</li>
+              <li>Background in investments, insurance, luxury retail, airline service, and celebrity client work</li>
+            </ul>
+            <h3 style="color:var(--gold); margin:1.5rem 0 0.5rem;">Approach</h3>
+            <p>Quietly anticipatory. Elegant. Grounded in real service. Every detail from ground to sky and back is curated to your rhythm.</p>
+            <p style="margin-top:2rem; text-align:center;"><a href="#" onclick="document.getElementById('resume-gate').classList.remove('active'); return false;" style="color:var(--gold);">Close</a></p>
+          </div>`;
+      } else {
+        document.getElementById('err').style.display = 'block';
+      }
+    }
+    // Close on escape or outside click
+    document.getElementById('resume-gate').addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
